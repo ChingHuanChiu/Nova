@@ -1,0 +1,70 @@
+
+
+agent:
+  name: "nova"
+  # Gemini model via provider:model format.
+  model: "google_genai:gemini-2.5-flash"
+  system_prompt_file: "system_prompt.md"
+  debug: false
+  max_iterations: 50
+
+memory:
+  short_term:
+    enabled: true
+    database_path: ".nova/memory.db"
+
+  long_term:
+    enabled: true
+    auto_save: true    # auto-summarize to MEMORY.md on exit
+    knowledge_dir: ".nova/knowledge"
+    files:
+      - ".nova/knowledge/AGENT.md"
+      - ".nova/knowledge/MEMORY.md"
+
+tools:
+  mcp:
+    enabled: true
+    servers:
+      - transport: stdio
+        command: ["uv", "run", "python", "-m", "nova.mcp_services.server", "--transport", "stdio"]
+        enabled: true
+      # - transport: sse
+      #   url: "http://localhost:8000/sse"
+      #   enabled: true
+
+
+skills:
+  enabled: false
+  directory: "skills"
+
+subagents:
+  enabled: false
+  agents: []
+
+interrupt:
+  enabled: false
+  tools: []
+
+logging:
+  level: "DEBUG"
+
+mcp_services:
+  tools:
+    - calculator
+
+  db:
+    qdrant:
+      enabled: false
+      host: "localhost"
+      port: 6333
+      collection_name: "default_collection"
+      vector_size: 768
+      distance: "Cosine"
+
+    neo4j:
+      enabled: false
+      uri: "bolt://localhost:7687"
+      username: "neo4j"
+      database: "neo4j"
+      max_connection_lifetime: 3600
+      max_connection_pool_size: 50
