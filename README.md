@@ -13,7 +13,7 @@
 
 ---
 
-## 🌟 Features
+## Features
 
 ### 🤖 Multi-LLM Support
 - **15+ LLM Providers**: Google Gemini, OpenAI GPT, Anthropic Claude, Groq, DeepSeek, Mistral, and more
@@ -369,10 +369,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 📞 Support
+## Support
 
 - 📖 [Documentation](nova/config/README.md)
-- 🐛 [Issue Tracker](https://github.com/yourusername/nova/issues)
+- 🐛 [Issue Tracker](https://github.com/ChingHuanChiu/Nova/issues)
 - 💬 [Discussions](https://github.com/yourusername/nova/discussions)
 
 ---
